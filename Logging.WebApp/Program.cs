@@ -74,6 +74,8 @@ app.MapPost("auction/{productId}/newBid",
     {
         productStoreApiClient.NewBid(productId, bid);
     });
+app.MapGet("auctions",
+    async (IProductStoreApiClient productStoreApiClient) => await productStoreApiClient.GetFilteredProductsAsync());
 
 app.MapHub<AuctionHub>("/auctionHub");
 

@@ -1,16 +1,8 @@
 ﻿using Microsoft.AspNetCore.SignalR;
+using ProductStore.Contracts.SignalRAuction;
 
 namespace ProductStore.WebApp.Hubs
 {
-    public class BidNotification
-    {
-        public int ProductId { get; set; }
-        public int Bid { get; set; }
-
-        //TODO: Extract to productStore.contracts and use it in communication with services
-    }
-
-
     public class AuctionHub: Hub
     {
         public async Task NotifyNewBid(BidNotification bidNotification)

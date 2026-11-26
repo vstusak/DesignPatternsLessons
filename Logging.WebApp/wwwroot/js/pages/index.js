@@ -7,6 +7,9 @@ const currencyFormatter = new Intl.NumberFormat(undefined, { style: 'currency', 
 hubConnection.on("ReceiveNewBid", ({ productId, bid }) => {
     document.getElementById(productId + '-price').innerText = currencyFormatter.format(bid);
     document.getElementById(productId + '-input').value = bid + 1;
+    const tr = document.getElementById(productId + '-price');
+    tr.classList.add("animate-highlight");
+    setTimeout(() => { tr.classList.remove("animate-highlight"); }, 2000);
 });
 
 hubConnection.start().catch(err => console.error(err.toString()));

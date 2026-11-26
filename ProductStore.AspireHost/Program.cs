@@ -31,11 +31,16 @@ var apiService = builder.AddProject<Projects.ProductStore_WebApi>("apiservice")
        .WithReference(sqlDb)
        .WaitFor(sqlDb);
 
-builder.AddProject<Projects.ProductStore_WebApp>("webfrontend")
+var webFrontend = builder.AddProject<Projects.ProductStore_WebApp>("webfrontend")
     .WithExternalHttpEndpoints()
     //.WithReference(cache)
     //.WaitFor(cache)
     .WithReference(apiService)
     .WaitFor(apiService);
+
+//var signalRConsoleClient = builder.AddProject<Projects.ProductStore_SignalRConsoleClient>("signalRConsoleClient")
+//    .WithReference(webFrontend)
+//    .WaitFor(webFrontend);
+// //   .WithTerminal();
 
 builder.Build().Run();

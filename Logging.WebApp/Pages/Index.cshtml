@@ -28,7 +28,7 @@
         <tbody>
         @foreach (var p in Model.Products)
         {
-            <tr>
+            <tr id="@($"{p.ProductId}-tr")">
                 <td>@p.ProductId</td>
                 <td>@p.Name</td>
                 <td>@p.Category</td>

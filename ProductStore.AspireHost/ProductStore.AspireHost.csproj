@@ -8,6 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsAspireHost>true</IsAspireHost>
+    <NoWarn>$(NoWarn);ASPIRETERMINAL001</NoWarn>
     <UserSecretsId>d53a934f-29c9-4ae4-a7f6-6fb68417ac6f</UserSecretsId>
   </PropertyGroup>
 
@@ -22,6 +23,7 @@
     <ProjectReference Include="..\Logging.WebApp\ProductStore.WebApp.csproj" />
     <ProjectReference Include="..\Logging\ProductStore.WebApi.csproj" />
     <ProjectReference Include="..\ProductStore.Loader\ProductStore.Loader.csproj" />
+    <ProjectReference Include="..\ProductStore.SignalRConsoleClient\ProductStore.SignalRConsoleClient.csproj" />
   </ItemGroup>
 
 </Project>
