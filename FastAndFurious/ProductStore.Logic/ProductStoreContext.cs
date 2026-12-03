@@ -9,7 +9,7 @@ namespace ProductFuriousStore.Logic;
 public class ProductStoreContext : DbContext
 {
     public DbSet<Product> Products { get; set; }
-
+    //TODO: change datatype for some field
     public ProductStoreContext(DbContextOptions options) : base(options)
     {}
 
