@@ -24,7 +24,7 @@ async function newBid(productId) {
     });
 
     if (response.ok) {
-        location.reload();
+        //location.reload();
         const bidNotification = {};
         bidNotification.productId = parseInt(productId);
         bidNotification.bid = parseInt(newBidValue);
