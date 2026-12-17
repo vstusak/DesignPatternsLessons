@@ -29,9 +29,8 @@ namespace ProductFuriousStore.Logic.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Category")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("CategoryCode")
+                        .HasColumnType("int");
 
                     b.Property<string>("Currency")
                         .IsRequired()

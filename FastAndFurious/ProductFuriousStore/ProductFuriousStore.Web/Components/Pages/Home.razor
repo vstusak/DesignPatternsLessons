@@ -30,7 +30,6 @@ else
             {
                 <tr>
                     <td><input class="form-control" @bind="_newProduct.Name" /></td>
-                    <td><input class="form-control" @bind="_newProduct.Category" /></td>
                     <td><input class="form-control" type="number" @bind="_newProduct.Price" /></td>
                     <td>
                         <button class="btn btn-success btn-sm" @onclick="CreateProduct">Save</button>
@@ -44,7 +43,6 @@ else
                 {
                     <tr>
                         <td><input class="form-control" @bind="_editProduct.Name" /></td>
-                        <td><input class="form-control" @bind="_editProduct.Category" /></td>
                         <td><input class="form-control" type="number" @bind="_editProduct.Price" /></td>
                         <td>
                             <button class="btn btn-success btn-sm" @onclick="SaveProduct">Save</button>
@@ -56,7 +54,6 @@ else
                 {
                     <tr>
                         <td>@product.Name</td>
-                        <td>@product.Category</td>
                         <td>@product.Price</td>
                         <td>
                             <button class="btn btn-primary btn-sm" @onclick="() => EditProduct(product)">Edit</button>
