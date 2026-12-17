@@ -24,6 +24,8 @@ namespace ProductStore.Data.Migrations
                 {
                     table.PrimaryKey("PK_Products", x => x.Id);
                 });
+            // migrationBuilder.Sql() - if we want to run directly some SQL commands during migration,
+            // we can use this method to execute raw SQL statements.
         }
 
         /// <inheritdoc />

@@ -17,6 +17,8 @@ var sqlserver = builder.AddSqlServer("sqlserver", password:sqlPassword)
 
 var sqlDb = sqlserver.AddDatabase("StoreDb");
 
+// if we want to seed database and data during deployment:
+//sqlDb.WithCreationScript(File.ReadAllText("path/to/your/creation/script.sql"));
 
 //DONE: Finalize implementing Aspire on this project ->
 //DONE: move data to database in docker, create docker initialization, setup docker to use local volume
@@ -38,9 +40,12 @@ var webFrontend = builder.AddProject<Projects.ProductStore_WebApp>("webfrontend"
     .WithReference(apiService)
     .WaitFor(apiService);
 
+//TODO : make it work. Console client should use connection string from web frontend to connect to signalR hub.
 //var signalRConsoleClient = builder.AddProject<Projects.ProductStore_SignalRConsoleClient>("signalRConsoleClient")
 //    .WithReference(webFrontend)
 //    .WaitFor(webFrontend);
 // //   .WithTerminal();
+
+builder.AddProject<Projects.ProductStore_WebAssemblySignalRClient>("productstore-webassemblysignalrclient");
 
 builder.Build().Run();

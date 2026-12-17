@@ -23,6 +23,7 @@
     <ProjectReference Include="..\Logging\ProductStore.WebApi.csproj" />
     <ProjectReference Include="..\ProductStore.Loader\ProductStore.Loader.csproj" />
     <ProjectReference Include="..\ProductStore.SignalRConsoleClient\ProductStore.SignalRConsoleClient.csproj" />
+    <ProjectReference Include="..\ProductStore.WebAssemblySignalRClient\ProductStore.WebAssemblySignalRClient\ProductStore.WebAssemblySignalRClient.csproj" />
   </ItemGroup>
 
 </Project>
